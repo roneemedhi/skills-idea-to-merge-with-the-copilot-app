@@ -6,10 +6,19 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      /* script-src allows 'unsafe-inline' on purpose: Astro inlines the
+         Bookmarks.astro client-side boundary (the Step 3 scaffold) as an
+         inline module script, and the learner's Step 3 code will live in
+         that same inline script. A 'self'-only script-src, a pinned hash
+         or a static nonce would block the scaffold and break the exercise.
+         External scripts are still restricted to same origin. */
+    }
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
     />
+    <link rel="icon" href="data:," />
     <meta name="description" content="Save a link and get a short, shareable mona- slug. No account needed." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />

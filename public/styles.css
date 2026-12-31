@@ -60,6 +60,7 @@ button{
 button:hover{background:var(--accent-hover)}
 .hint{margin:0 0 1.5rem;font-size:.8rem;color:var(--muted)}
 #list-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0}
+#list-header[hidden]{display:none}
 .list-title{margin:0;font-size:1rem;font-family:var(--font-head)}
 .clear,.theme-toggle,.bookmark .copy{
   background:var(--surface);color:var(--text);border:1px solid var(--border);
